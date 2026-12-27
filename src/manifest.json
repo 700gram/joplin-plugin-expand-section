@@ -1,6 +1,6 @@
 {
 	"manifest_version": 1,
-	"id": "com.example.ExpandSection",
+	"id": "com.700gram.ExpandSection",
 	"app_min_version": "3.7",
 	"version": "1.0.0",
 	"name": "Expand Section",
