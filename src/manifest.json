@@ -8,9 +8,14 @@
 	"author": "700gram",
 	"homepage_url": "https://github.com/700gram/joplin-plugin-expand-section",
 	"repository_url": "https://github.com/700gram/joplin-plugin-expand-section",
-	"keywords": [],
-	"categories": [],
-	"screenshots": [],
+	"keywords": ["collapse", "details", "expand"],
+	"categories": ["editor", "productivity"],
+	"screenshots": [
+		{
+			"src": "screenshots/expand-section.png",
+			"label": "Expand Section toolbar button and collapsible Markdown section"
+		}
+	],
 	"icons": {},
 	"promo_tile": {}
 }
