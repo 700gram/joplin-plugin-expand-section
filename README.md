@@ -1,5 +1,3 @@
-# Joplin Plugin
+# Expand Section
 
-This is your new Joplin plugin. It is suggested that you use this README file to document your plugin.
-
-For information on how to build or publish the plugin, please see [GENERATOR_DOC.md](./GENERATOR_DOC.md)
+Expand Section adds an editor toolbar button and menu command for inserting collapsible Markdown sections with an optional summary and code fences.
