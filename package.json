@@ -1,5 +1,5 @@
 {
-  "name": "@700gram/joplin-plugin-expand-section",
+  "name": "joplin-plugin-expand-section",
   "version": "1.0.0",
   "description": "Expand Section adds an editor toolbar button and menu command for inserting collapsible Markdown sections with an optional summary and code fences.",
   "scripts": {
