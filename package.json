@@ -1,6 +1,7 @@
 {
-  "name": "joplin-plugin-expand-section",
+  "name": "@700gram/expand-section",
   "version": "1.0.0",
+  "description": "Expand Section adds an editor toolbar button and menu command for inserting collapsible Markdown sections with an optional summary and code fences.",
   "scripts": {
     "dist": "webpack --env joplin-plugin-config=buildMain && webpack --env joplin-plugin-config=buildExtraScripts && webpack --env joplin-plugin-config=createArchive",
     "prepare": "npm run dist",
@@ -8,11 +9,20 @@
     "update": "npm install -g generator-joplin && yo joplin --node-package-manager npm --update --force"
   },
   "license": "MIT",
+  "homepage": "https://github.com/700gram/joplin-plugin-expand-section",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/700gram/joplin-plugin-expand-section.git"
+  },
   "keywords": [
-    "joplin-plugin"
+    "joplin-plugin",
+    "collapse",
+    "details",
+    "expand"
   ],
   "files": [
-    "publish"
+    "publish",
+    "screenshots"
   ],
   "devDependencies": {
     "@types/node": "^18.7.13",
