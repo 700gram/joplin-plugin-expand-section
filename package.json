@@ -1,6 +1,6 @@
 {
   "name": "joplin-plugin-expand-section",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Expand Section adds an editor toolbar button and menu command for inserting collapsible Markdown sections with an optional summary and code fences.",
   "scripts": {
     "dist": "webpack --env joplin-plugin-config=buildMain && webpack --env joplin-plugin-config=buildExtraScripts && webpack --env joplin-plugin-config=createArchive",
