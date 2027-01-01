@@ -27,7 +27,6 @@ async function insertExpandCode() {
 	const lines = [openByDefault ? '<details open>' : '<details>'];
 	if (summaryEnabled) lines.push(`<summary>${escapeHtml(summaryText)}</summary>`);
 
-	lines.push('');
 	let closingFence = '';
 	if (codeFenceEnabled) {
 		let fenceLength = 3;
@@ -36,10 +35,14 @@ async function insertExpandCode() {
 		}
 		const fence = '`'.repeat(fenceLength);
 		lines.push(fence);
-		closingFence = `${fence}\n`;
+		closingFence = fence;
 	}
 	const bodyLine = start.line + lines.length;
-	const block = `${lines.join('\n')}\n${selection}${selection.endsWith('\n') ? '' : '\n'}${closingFence}\n</details>`;
+	let block = `${lines.join('\n')}\n${selection}`;
+	if (!selection && closingFence) block += '\n';
+	else if (selection && !selection.endsWith('\n')) block += '\n';
+	if (closingFence) block += `${closingFence}\n`;
+	block += '</details>';
 	await editorCommand('replaceSelection', block);
 	if (!selection) await editorCommand('setCursor', { line: bodyLine, ch: 0 });
 	await joplin.commands.execute('editor.focus');

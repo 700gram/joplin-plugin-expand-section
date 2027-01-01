@@ -37,11 +37,9 @@ The generated block shall follow this structure:
 ```html
 <details open>
 <summary>Summary text</summary>
-
 ```text
 Selected text
 ```
-
 </details>
 ```
 
