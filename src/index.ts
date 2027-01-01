@@ -24,13 +24,6 @@ async function insertExpandCode() {
 	if (typeof selection !== 'string') return;
 
 	const start = await editorCommand('getCursor', 'from');
-	const end = selection ? await editorCommand('getCursor', 'to') : start;
-	const endLine: string = await editorCommand('getLine', end.line);
-	const lineCount: number = await editorCommand('lineCount');
-	let leading = start.ch ? '\n\n' : '';
-	if (!leading && start.line > 0 && await editorCommand('getLine', start.line - 1)) leading = '\n';
-	let trailing = end.ch < endLine.length ? '\n\n' : '';
-	if (!trailing && end.line + 1 < lineCount && await editorCommand('getLine', end.line + 1)) trailing = '\n';
 	const lines = [openByDefault ? '<details open>' : '<details>'];
 	if (summaryEnabled) lines.push(`<summary>${escapeHtml(summaryText)}</summary>`);
 
@@ -45,9 +38,9 @@ async function insertExpandCode() {
 		lines.push(fence);
 		closingFence = `${fence}\n`;
 	}
-	const bodyLine = start.line + lines.length + leading.length;
+	const bodyLine = start.line + lines.length;
 	const block = `${lines.join('\n')}\n${selection}${selection.endsWith('\n') ? '' : '\n'}${closingFence}\n</details>`;
-	await editorCommand('replaceSelection', leading + block + trailing);
+	await editorCommand('replaceSelection', block);
 	if (!selection) await editorCommand('setCursor', { line: bodyLine, ch: 0 });
 	await joplin.commands.execute('editor.focus');
 }
